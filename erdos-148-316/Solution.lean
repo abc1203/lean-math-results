@@ -1,52 +1,56 @@
-import Statement
-import Dev.P.Bilinear
-import Dev.P.Sizes
-import Dev.P.Count
-import Dev.P.LemmaG
-import Dev.P.FiberB
-import Dev.P.FiberC
-import Dev.P.DivBound
-import Dev.P.FiberT
-import Dev.P.Major
-import Dev.P.Rec
-import Dev.P.Bridge
-import Dev.P.Curtiss
-import Dev.P.Prefix
-import Dev.P.Lift2
-import Dev.P.R82
-import Dev.P.Final2
-import Dev.P.R4Nat2
-import Dev.P.R4Real2
-import Dev.P.Sum2
-import Dev.P.R52
-import Dev.Got.R0001
-import Dev.Got.R0002
-import Dev.Got.R0003
-import Dev.Got.R0004
-import Dev.Got.R0005
-import Dev.Got.R0007
+module
+
+public import Erdos148.Statement
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Erdos148.Main
+
+@[expose] public section
 
 /-!
-`Target`: log f(k) ≤ c·2^k eventually, with c < (3/16)·log c₀.
+# Proofs of the statements in `Challenge.lean`
 
-Chain: a new four-term bound R_4(m/n) ≪ n^ε (n^{4/3}/(m^{2/3} u*^{1/3}) + 1), u* = m − (n mod m)
-(three keys B, C, D; key D counts x4 in a residue class modulo η·π), lifted to
-R_5(m/n) ≪ n^{8/3+δ}/m^{4/3}, then to R_8(m/n) ≪ n^{22}, then Curtiss' bound for the prefix.
+The definitions `Erdos148.f` and `Erdos148.u` come from `Erdos148.Statement`, which repeats them
+verbatim; Comparator checks that they and the theorem statements below agree with the Challenge.
+The proofs are assembled in `Erdos148.Main`.
 -/
 
-theorem solved : Target := by
-  have hSz : E148.SizesS := PSz.proved
-  have hBil : E148.BilinearS := PBil.proved
-  have hFB : E148.FiberBS := PFB.proved PG.proved hSz
-  have hFC : E148.FiberCS := PFC.proved hBil hSz
-  have hFD : E148.FiberDS := R0004.proved hBil hSz R0001.proved.2
-  have hCert : E148.CertS2 := R0003.proved hSz R0002.proved
-  have hR4N : E148.R4NatS2 :=
-    PR4N2.proved hFB hFC hFD R0001.proved.1 hSz hCert PCount.proved
-  have hR4R : E148.R4RealS2 := PR4R2.proved hR4N PDiv.proved
-  have hSum : E148.SumS2 := PSum2.proved R0007.proved PFT.proved
-  have hR5 : E148.R5S2 := PR52.proved hR4R PBr.proved PRec.proved PDiv.proved hSum
-  have hLift : E148.LiftS2 := PLift2.proved PRec.proved R0005.proved
-  have hR8 : E148.R8S2 := E148.R8_of2 hR5 hLift
-  have hPre : E148.PrefixS := PPre.proved (PCur.proved PMaj.proved) PRec.proved
-  exact PFin2.proved hR8 hPre
+open Filter
+
+namespace Erdos148
+
+/-- **Main theorem.** Some constant `c` below `(3/16) log c₀` satisfies `log f(k) ≤ c · 2^k`
+for all large `k`. -/
+theorem log_f_le_of_lt_three_sixteenths :
+    ∃ c : ℝ, ∃ n : ℕ, c < 3 * Real.log (u n) / (16 * 2 ^ (n + 1)) ∧
+      ∀ᶠ k : ℕ in atTop, Real.log (f k) ≤ c * 2 ^ k :=
+  E148Main.target
+
+/-- The explicit constant produced by the proof: `log f(k) ≤ (23.3 · log 43 / 2048) · 2^k` for all
+large `k`. Here `23.3 · log 43 / 2048 ≈ 0.04279`, while `(3/16) log c₀ ≈ 0.04394`. -/
+theorem log_f_le_explicit :
+    ∀ᶠ k : ℕ in atTop, Real.log (f k) ≤ 23.3 * Real.log 43 / 2048 * 2 ^ k :=
+  E148Main.explicit
+
+/-- For all large `k`, the set of size-`k` multisets counted by `f k` is finite. -/
+theorem finite_solutions_eventually :
+    ∀ᶠ k : ℕ in atTop,
+      {s : Multiset ℕ | Multiset.card s = k ∧ 0 ∉ s ∧
+        (s.map fun n : ℕ => (1 : ℚ) / n).sum = 1}.Finite :=
+  E148Main.finite_eventually
+
+/-- **Four-term bound.** For every `ε > 0` there is `K > 0` such that for all positive integers
+`m, n`, the solutions of `m/n = 1/x₁ + 1/x₂ + 1/x₃ + 1/x₄` in positive integers
+`x₁ ≤ x₂ ≤ x₃ ≤ x₄` form a finite set of size at most
+`K n^ε (n^(4/3) / (m^(2/3) (m − n mod m)^(1/3)) + 1)`. -/
+theorem four_term_count_le :
+    ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, 0 < K ∧ ∀ m n : ℕ, 0 < m → 0 < n →
+      let S : Set (ℕ × ℕ × ℕ × ℕ) :=
+        {x | 0 < x.1 ∧ x.1 ≤ x.2.1 ∧ x.2.1 ≤ x.2.2.1 ∧ x.2.2.1 ≤ x.2.2.2 ∧
+          (1 : ℚ) / x.1 + 1 / x.2.1 + 1 / x.2.2.1 + 1 / x.2.2.2 = (m : ℚ) / n}
+      S.Finite ∧
+        (S.ncard : ℝ) ≤ K * (n : ℝ) ^ ε *
+          ((n : ℝ) ^ (4 / 3 : ℝ) /
+            ((m : ℝ) ^ (2 / 3 : ℝ) * ((m - n % m : ℕ) : ℝ) ^ (1 / 3 : ℝ)) + 1) :=
+  E148Main.four_term
+
+end Erdos148

@@ -1,29 +1,33 @@
-import Statement
-import Dev.Stmts
-import Dev.P.BdLemmas
-import Dev.P.DivBound
-import Dev.P.Bilinear
-import Dev.P.LemmaG
-import Dev.P.Sizes
-import Dev.P.FiberA
-import Dev.P.FiberB
-import Dev.P.FiberC
-import Dev.P.Cert
-import Dev.P.Count
-import Dev.P.R4Nat
-import Dev.P.R4Real
-import Dev.P.Zeta
-import Dev.P.FiberT
-import Dev.P.Sum
-import Dev.P.R5
-import Dev.P.Lift
-import Dev.P.R8
-import Dev.P.Major
-import Dev.P.Final
-import Dev.Got.R0001
-import Dev.Got.R0002
-import Dev.Got.R0003
-import Dev.Got.R0004
+module
+
+public import Statement
+public import Dev.Stmts
+public import Dev.P.BdLemmas
+public import Dev.P.DivBound
+public import Dev.P.Bilinear
+public import Dev.P.LemmaG
+public import Dev.P.Sizes
+public import Dev.P.FiberA
+public import Dev.P.FiberB
+public import Dev.P.FiberC
+public import Dev.P.Cert
+public import Dev.P.Count
+public import Dev.P.R4Nat
+public import Dev.P.R4Real
+public import Dev.P.Zeta
+public import Dev.P.FiberT
+public import Dev.P.Sum
+public import Dev.P.R5
+public import Dev.P.Lift
+public import Dev.P.R8
+public import Dev.P.Major
+public import Dev.P.Final
+public import Dev.Got.R0001
+public import Dev.Got.R0002
+public import Dev.Got.R0003
+public import Dev.Got.R0004
+
+@[expose] public section
 
 /-! Erdős 148, multiset version: log f(k) ≤ c · 2^k eventually, with c < log(u 3) / 80. -/
 

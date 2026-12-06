@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Fibers of key A (ported from the prior proof, R0005). -/
 

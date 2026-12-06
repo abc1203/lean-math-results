@@ -1,4 +1,8 @@
-import Dev.P.BdLemmas
+module
+
+public import Dev.P.BdLemmas
+
+@[expose] public section
 
 /-! Eight-term bound from the five-term bound and three lifting steps. -/
 

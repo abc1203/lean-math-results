@@ -33,7 +33,7 @@ The result for distinct denominators follows, since F(k) ≤ f(k). A stronger re
 
 ## Check it
 
-Toolchain `leanprover/lean4:v4.33.1`, Mathlib `v4.33.1` (commit 0df444a3, pinned in `lake-manifest.json`).
+Toolchain `leanprover/lean4:v4.36.0`, Mathlib `v4.36.0` (commit fc4f59e5, pinned in `lake-manifest.json`). The proof was first checked on Lean/Mathlib `v4.33.1` and later ported to `v4.36.0` and the module system (headers and imports only, plus Mathlib renames).
 
 ```bash
 lake exe cache get

@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Certificate: one of the three keys is small (ported from the prior proof, R0008). -/
 

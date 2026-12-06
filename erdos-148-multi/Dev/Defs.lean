@@ -1,6 +1,10 @@
-import Statement
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Statement
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 Definitions for the development (multiset version: repeated denominators allowed).

@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! The sum over the least element, given the zeta bound and the fiber-in-t bound (prior R0016). -/
 

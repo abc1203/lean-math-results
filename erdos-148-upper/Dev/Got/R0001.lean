@@ -1,5 +1,9 @@
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 namespace R0001
 
@@ -129,7 +133,7 @@ theorem R0001.proved : R0001.Claim := by
       _ = M := Finset.card_range M
   calc ∏ p ∈ N.primeFactors, ((N.factorization p : ℝ) + 1)
       ≤ ∏ p ∈ N.primeFactors, ((if p < M then K else 1) * (((p : ℝ) ^ (N.factorization p)) ^ ε)) :=
-        Finset.prod_le_prod (fun _ _ => by positivity)
+        Finset.prod_le_prod₀ (fun _ _ => by positivity)
           (fun p hp => R0001.key ε hε p _ (Nat.prime_of_mem_primeFactors hp).two_le)
     _ = (∏ p ∈ N.primeFactors, (if p < M then K else 1)) *
           ∏ p ∈ N.primeFactors, (((p : ℝ) ^ (N.factorization p)) ^ ε) :=

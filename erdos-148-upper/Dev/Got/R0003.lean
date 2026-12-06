@@ -1,5 +1,9 @@
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Data.Nat.GCD.Basic
+module
+
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Data.Nat.GCD.Basic
+
+@[expose] public section
 
 namespace R0003
 

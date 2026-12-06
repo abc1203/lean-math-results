@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Four-term bound, real form (from the prior proof, R0011). -/
 

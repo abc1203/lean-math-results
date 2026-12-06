@@ -1,0 +1,226 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 148: an upper bound below 3/16 for the number of unit-fraction representations of 1"
+  description: >-
+    Let f(k) be the number of solutions of 1 = 1/a_1 + ... + 1/a_k in positive integers
+    a_1 ≤ ... ≤ a_k. This is Elsholtz and Planitzer's f_k(1,1), and it bounds the number F(k)
+    of representations with distinct denominators in Erdős Problem 148. With Vardi's constant
+    c_0 = 1.26408..., the best published bound is log f(k) ≤ (1/5 + o(1)) 2^k log c_0
+    (Elsholtz–Planitzer 2021). This project proves in Lean that some constant c below
+    (3/16) log c_0 has log f(k) ≤ c 2^k for all large k. The explicit constant is
+    23.3 log 43 / 2048 ≈ 0.1826 log c_0, and the same argument gives 1/6 asymptotically
+    (by hand, not formalized). The new ingredient is also proved: for every ε > 0, the number
+    of solutions of m/n = 1/x_1 + 1/x_2 + 1/x_3 + 1/x_4 with x_1 ≤ x_2 ≤ x_3 ≤ x_4 is
+    ≪_ε n^ε (n^{4/3} / (m^{2/3} u*^{1/3}) + 1), where u* = m − (n mod m). For m ≤ n^{1/3 − δ}
+    (fixed δ > 0) this is smaller than every published four-term bound by a power of n. At m = 1 it
+    gives n^{4/3+ε} in place of n^{3/2+ε}. The project also proves that the solution
+    sets counted by f(k) are finite for all large k. The proof was found and formalized by an
+    AI system, and no specialist has refereed it. It was first presented, the same day, as a Lean 4.33
+    development in this same folder (lean-math-results/erdos-148-316, commit 4373477). This is a port
+    of it to Lean 4.36 with Comparator statements.
+  authors:
+    - "abc1203"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "abc1203"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68", "11D72"]
+
+sources:
+  - title: "Erdős #148: upper bound below 3/16 (Lean 4.33 development and write-up, erdos-148-316)"
+    authors:
+      - "abc1203"
+    id: "https://github.com/abc1203/lean-math-results/tree/437347714c651f4576c960c26033d817795a2cd6/erdos-148-316"
+    type: other
+    location: "https://github.com/abc1203/lean-math-results/blob/437347714c651f4576c960c26033d817795a2cd6/erdos-148-316/WRITEUP.md"
+    relationship: adapts
+    note: >-
+      Same authors and same repository folder, at an earlier commit on the same day (2026-12-05). This was the first presentation of both
+      mathematical results: the bound log f(k) ≤ c 2^k with c = 23.3 log 43 / 2048 < (3/16) log c_0,
+      and the four-term bound f_4(m/n) ≪_ε n^ε (n^{4/3}/(m^{2/3} u*^{1/3}) + 1). There the main bound
+      was the audited statement `Target` (Lean 4.33, Mathlib v4.33.1), and the four-term bound was an
+      internal step (`E148.R4RealS2`, over finite subsets of a solution set `Quad`). The present
+      submission ports that development to Lean 4.36 and the module system, and adapts the statements
+      for Comparator. The four-term bound is restated with the rational equation and Set.ncard, with
+      a short proof that this set lies in `Quad`. The explicit-constant bound is split out of the old
+      final step. Finiteness of the solution sets for large k (finite_solutions_eventually) is newly
+      stated and proved here. It follows from the same counting bounds and is not a mathematical
+      strengthening. No new mathematics beyond that. A literature search on 2026-12-05 found no prior
+      constant below 1/5 and no four-term bound of this form. Sources searched: papers citing both
+      Elsholtz–Planitzer papers (via OpenAlex), arXiv, erdosproblems.com/148, and recent surveys.
+      MathSciNet, zbMATH and Google Scholar were not searched.
+    author_endorsement: participated
+  - title: "Sums of four and more unit fractions and approximate parametrizations"
+    authors:
+      - "Christian Elsholtz"
+      - "Stefan Planitzer"
+    id: "arXiv:2012.05984"
+    type: paper
+    location: "Bull. London Math. Soc. 53 (2021), 695–709, doi:10.1112/blms.12452"
+    relationship: other
+    note: >-
+      Previous record, log f(k) ≤ (1/5 + o(1)) 2^k log c_0. Their f_k(1,1) is the quantity
+      bounded here. The lifting step (summing over the least denominator) and the prefix
+      counting follow their framework and Browning–Elsholtz's. The four-term bound and the
+      constant are new.
+    author_endorsement: not-contacted
+  - title: "The number of solutions of the Erdős–Straus equation and sums of k unit fractions"
+    authors:
+      - "Christian Elsholtz"
+      - "Stefan Planitzer"
+    id: "arXiv:1805.02945"
+    type: paper
+    location: "Proc. Roy. Soc. Edinburgh Sect. A 150 (2020)"
+    relationship: background
+    note: "Earlier four-term bound n^{4/3}/m^{2/3} + n^{28/17}/m^{8/5} and constant 7/34."
+    author_endorsement: not-contacted
+  - title: "The number of representations of rationals as a sum of unit fractions"
+    authors:
+      - "Tim Browning"
+      - "Christian Elsholtz"
+    type: paper
+    location: "Illinois J. Math. 55 (2011)"
+    relationship: background
+    note: >-
+      Four-term bound (n/m)^{5/3} + n^{4/3}/m^{2/3}, the lifting procedure, and constant 5/24.
+      The new four-term bound removes the (n/m)^{5/3} term.
+    author_endorsement: not-contacted
+  - title: "On Kellogg's Diophantine problem"
+    authors:
+      - "D. R. Curtiss"
+    type: paper
+    location: "Amer. Math. Monthly 29 (1922), 380–387"
+    relationship: background
+    note: >-
+      The bound on the denominators of a sum of unit fractions below 1, which is proved in
+      the Lean development and used for the prefix counting.
+  - title: "Erdős Problem #148"
+    id: "https://www.erdosproblems.com/148"
+    type: web discussion
+    location: "https://www.erdosproblems.com/148"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Ronald Graham"
+        role: "problem-proposer"
+    relationship: background
+    note: "The problem asks for the growth of F(k). It lists Elsholtz–Planitzer 2021 as the upper-bound record."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/148.lean"
+    relationship: other
+    note: >-
+      Formal Conjectures states Erdős Problem 148 for the distinct-denominator count F(k). The
+      counting function f here follows its style (Set.ncard of a set of finite collections),
+      with multisets in place of finsets, since repeated denominators are allowed.
+  - id: "https://github.com/abc1203/lean-math-results/tree/437347714c651f4576c960c26033d817795a2cd6"
+    relationship: adapts
+    note: >-
+      The same authors' earlier Lean 4.33 developments. erdos-148-316 is the source of this
+      project (see sources), and this project ports and restates it. erdos-148-upper proves a
+      constant below 1/5 for distinct denominators, and erdos-148-multi proves it for multisets.
+      Both are weaker results whose lemmas the 3/16 proof reuses.
+
+status:
+  scope: >-
+    Formalized: the four theorems in Challenge.lean. These are the main bound with some c below
+    (3/16) log c_0, the explicit constant 23.3 log 43 / 2048, eventual finiteness of the
+    solution sets, and the four-term bound. Not formalized: the asymptotic constant 1/6, which
+    needs iterating the lifting step without bound (the Lean proof stops at eight terms), and
+    the five-term bound as a compared theorem (it is proved in the development as E148.R5S2
+    but not stated in the Challenge). The bound is proved for f(k), which allows repeated
+    denominators. F(k) ≤ f(k) gives the same bound for the distinct count, but that
+    inequality is not stated in Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"]
+      framework: "custom root-session agent harness"
+      tool_setup: >-
+        A root agent (Claude Fable 5.2) worked alone on the mathematics. It wrote intermediate
+        statements as Lean Props and delegated individual lemmas to prover workers (Claude
+        Opus 5.5) and repair workers (Claude Sonnet 5.5). Each Lean file was checked by the
+        Lean compiler. The runner accepted a solution only if it compiled with the standard
+        axioms.
+      cost:
+        wall_time: "about 2.4 working hours over three sessions on 2026-12-05"
+        spend_usd: "56.48"
+        hardware: "local machine (Lean builds) and API"
+      prompting_notes: >-
+        Each session got a problem statement with the literature record. The 3/16 session also
+        got the earlier verified proofs as reading material. The agent was not given the
+        new argument.
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        An agent ported the development to Lean 4.36 and the module system, wrote
+        Challenge.lean, Solution.lean and this metadata, ran the literature search, and
+        rebuilt and rechecked the proof (#print axioms, leanchecker --fresh on the Lean 4.33
+        version).
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "56.48 for the three proof sessions, plus subscription use for porting and packaging"
+  notes: >-
+    Three autonomous sessions produced the proof: a constant below 1/5 for distinct
+    denominators, then the same for multisets, then the new four-term bound giving a constant
+    below 3/16. A human (abc1203) chose the problems, set budgets, approved each step and
+    publication, and is responsible for the submission. The mathematics has not been
+    refereed by a human expert.
+
+fidelity:
+  divergences: >-
+    The bound is for f(k), which counts multisets (repeated denominators allowed), as in
+    Elsholtz–Planitzer's f_k(1,1). Erdős Problem 148 asks about the distinct count F(k) ≤ f(k).
+    "c < (3/16) log c_0" is written as "c < 3 log(u n)/(16 · 2^(n+1)) for some n". This is
+    equivalent because log(u n)/2^(n+1) increases strictly to log c_0.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-5 (statement audit and independent rebuild)"
+  notes: >-
+    The statement of the main bound was audited by AI judges, who found it faithful to the
+    informal claim. The Lean 4.33 version was rebuilt independently from the audited
+    statement; #print axioms showed only propext, Classical.choice and Quot.sound, and
+    lake env leanchecker --fresh passed. No human expert has reviewed the mathematics.
+    Novelty was checked by a literature search, not by a specialist.
+
+alignment:
+  namespace: "Erdos148"
+  statements:
+    - source: "Main result (original): log f(k) ≤ c 2^k eventually, for some c < (3/16) log c_0"
+      lean: "Erdos148.log_f_le_of_lt_three_sixteenths"
+      module: "Challenge"
+      status: proved
+      note: "The constant is written via u n. See fidelity."
+    - source: "Explicit constant c = 23.3 log 43 / 2048"
+      lean: "Erdos148.log_f_le_explicit"
+      module: "Challenge"
+      status: proved
+      note: "≈ 0.1826 log c_0."
+    - source: "Finiteness of the solution sets for large k"
+      lean: "Erdos148.finite_solutions_eventually"
+      module: "Challenge"
+      status: proved
+      note: "Shows that Set.ncard in f counts a finite set, so the bound is not vacuous."
+    - source: "Four-term bound f_4(m/n) ≪_ε n^ε (n^{4/3}/(m^{2/3} u*^{1/3}) + 1) (original)"
+      lean: "Erdos148.four_term_count_le"
+      module: "Challenge"
+      status: proved
+      note: "Stated with finiteness and Set.ncard, for nondecreasing quadruples of positive integers."
+
+acknowledgements: >-
+  Mathlib. The Formal Conjectures project for the style of the counting function. Lean's
+  kernel and leanchecker.

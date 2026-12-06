@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Further intermediate statements (analytic helpers for the lifting step). -/
 

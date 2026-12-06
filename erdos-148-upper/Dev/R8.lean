@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! The eight-term bound from the five-term bound and three lifting steps. -/
 

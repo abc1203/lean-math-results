@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Sum of u^(-3/2) over a finite set of positive integers is at most 3 (prior R0014). -/
 

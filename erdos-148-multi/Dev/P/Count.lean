@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Number of positive pairs / triples with product at most T (copied from the prior proof, R0009). -/
 

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos148.log_f_le_of_lt_three_sixteenths",
+    "Erdos148.log_f_le_explicit",
+    "Erdos148.finite_solutions_eventually",
+    "Erdos148.four_term_count_le"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

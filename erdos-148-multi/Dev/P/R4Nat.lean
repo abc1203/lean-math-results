@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Four-term bound, natural number form (ported from the prior proof, R0010). -/
 

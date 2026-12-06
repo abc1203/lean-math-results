@@ -1,4 +1,8 @@
-import Dev.Defs
+module
+
+public import Dev.Defs
+
+@[expose] public section
 
 /-!
 Statements of all intermediate results, as `Prop`s, so that they can be proved independently

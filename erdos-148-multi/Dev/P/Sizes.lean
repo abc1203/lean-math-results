@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Size facts for nondecreasing quadruples (ported from the prior proof, R0004). -/
 

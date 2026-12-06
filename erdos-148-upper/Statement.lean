@@ -4,10 +4,15 @@ Apache License 2.0), file ErdosProblems/148.lean. Changes: Mathlib imports in pl
 FormalConjecturesUtil; the definition of F is kept; the target is one step of the problem (a better
 constant in the doubly exponential upper bound), stated as `Target`.
 -/
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Order.Filter.AtTopBot.Basic
+
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Order.Filter.AtTopBot.Basic
+
+@[expose] public section
 
 open Filter
 

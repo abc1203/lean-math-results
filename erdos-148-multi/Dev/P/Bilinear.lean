@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Bilinear lemma (copied from the prior verified proof, R0002). -/
 

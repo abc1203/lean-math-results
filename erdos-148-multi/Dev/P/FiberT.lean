@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! The number of x with a given t is at most d(n^2 + m t) (prior R0015). -/
 

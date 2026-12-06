@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! The target from the eight-term bound and the prefix counting (prior R0022, multisets). -/
 

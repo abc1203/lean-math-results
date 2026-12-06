@@ -1,29 +1,33 @@
-import Statement
-import Dev.Stmts
-import Dev.Stmts2
-import Dev.R8
-import Dev.Got.R0001
-import Dev.Got.R0002
-import Dev.Got.R0003
-import Dev.Got.R0004
-import Dev.Got.R0005
-import Dev.Got.R0006
-import Dev.Got.R0007
-import Dev.Got.R0008
-import Dev.Got.R0009
-import Dev.Got.R0010
-import Dev.Got.R0011
-import Dev.Got.R0012
-import Dev.Got.R0013
-import Dev.Got.R0014
-import Dev.Got.R0015
-import Dev.Got.R0016
-import Dev.Got.R0017
-import Dev.Got.R0018
-import Dev.Got.R0019
-import Dev.Got.R0020
-import Dev.Got.R0021
-import Dev.Got.R0022
+module
+
+public import Statement
+public import Dev.Stmts
+public import Dev.Stmts2
+public import Dev.R8
+public import Dev.Got.R0001
+public import Dev.Got.R0002
+public import Dev.Got.R0003
+public import Dev.Got.R0004
+public import Dev.Got.R0005
+public import Dev.Got.R0006
+public import Dev.Got.R0007
+public import Dev.Got.R0008
+public import Dev.Got.R0009
+public import Dev.Got.R0010
+public import Dev.Got.R0011
+public import Dev.Got.R0012
+public import Dev.Got.R0013
+public import Dev.Got.R0014
+public import Dev.Got.R0015
+public import Dev.Got.R0016
+public import Dev.Got.R0017
+public import Dev.Got.R0018
+public import Dev.Got.R0019
+public import Dev.Got.R0020
+public import Dev.Got.R0021
+public import Dev.Got.R0022
+
+@[expose] public section
 
 /-!
 Erdős problem 148, upper bound: `log F(k) ≤ c 2^k` eventually, with `c < (1/5) log c₀`-type

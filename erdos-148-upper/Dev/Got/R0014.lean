@@ -1,4 +1,8 @@
-import Dev.Stmts2
+module
+
+public import Dev.Stmts2
+
+@[expose] public section
 
 namespace R0014
 

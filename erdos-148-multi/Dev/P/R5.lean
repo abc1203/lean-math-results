@@ -1,4 +1,8 @@
-import Dev.P.BdLemmas
+module
+
+public import Dev.P.BdLemmas
+
+@[expose] public section
 
 /-! Five-term bound (ported from the prior proof, R0017). -/
 

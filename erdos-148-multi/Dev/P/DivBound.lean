@@ -1,4 +1,8 @@
-import Dev.Stmts
+module
+
+public import Dev.Stmts
+
+@[expose] public section
 
 /-! Divisor bound (copied from the prior verified proof, R0001). -/
 
@@ -119,7 +123,7 @@ theorem proved : E148.DivBoundS := by
       _ = M := Finset.card_range M
   calc ∏ p ∈ N.primeFactors, ((N.factorization p : ℝ) + 1)
       ≤ ∏ p ∈ N.primeFactors, ((if p < M then K else 1) * (((p : ℝ) ^ (N.factorization p)) ^ ε)) :=
-        Finset.prod_le_prod (fun _ _ => by positivity)
+        Finset.prod_le_prod₀ (fun _ _ => by positivity)
           (fun p hp => PDiv.key ε hε p _ (Nat.prime_of_mem_primeFactors hp).two_le)
     _ = (∏ p ∈ N.primeFactors, (if p < M then K else 1)) *
           ∏ p ∈ N.primeFactors, (((p : ℝ) ^ (N.factorization p)) ^ ε) :=

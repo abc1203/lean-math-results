@@ -3,10 +3,15 @@ Related to Erdős Problem 148 (erdosproblems.com/148). The definition of `u` and
 follow far/problems/erdos-148-upper, whose `F` is adapted from the Formal Conjectures project
 (Apache License 2.0, ErdosProblems/148.lean). Here repeated denominators are allowed.
 -/
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Order.Filter.AtTopBot.Basic
+
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Order.Filter.AtTopBot.Basic
+
+@[expose] public section
 
 open Filter
 

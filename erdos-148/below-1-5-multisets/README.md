@@ -4,7 +4,7 @@ f(k) is the number of solutions of 1 = 1/a_1 + ... + 1/a_k in positive integers 
 denominators are allowed, so f(k) counts size-k multisets. This is the count Elsholtz and Planitzer bound
 (their f_k(1,1)), and it bounds the distinct count F(k) of
 [erdosproblems.com/148](https://www.erdosproblems.com/148). This project proves the result of
-[`erdos-148-upper`](../erdos-148-upper) for f in place of F:
+[`below-1-5`](../below-1-5) for f in place of F:
 
 ```lean
 theorem solved : Target
@@ -14,14 +14,14 @@ theorem solved : Target
 So some constant below Elsholtz–Planitzer's (1/5)·log c₀ works for f, with c₀ = 1.26408… (Vardi's constant).
 The proof gives c = 25.3·log 43/2048 ≈ 0.198·log c₀, and asymptotically 3/16.
 
-The mathematics is the argument in [`../erdos-148-upper/WRITEUP.md`](../erdos-148-upper/WRITEUP.md). None of
+The mathematics is the argument in [`../below-1-5/WRITEUP.md`](../below-1-5/WRITEUP.md). None of
 its counting steps uses distinctness. The port changes these definitions and steps:
 - the solution sets become multisets, and the tuples become nondecreasing;
 - the lifting step counts the remaining terms as at least the least term, not greater than it;
 - Curtiss's bound is used in its multiset form.
 
 The result for distinct denominators follows, since F(k) ≤ f(k). A stronger result for the same f is in
-[`erdos-148-316`](../erdos-148-316).
+[`below-3-16`](../below-3-16).
 
 ## What to trust
 

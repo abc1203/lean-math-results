@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       project:
-        description: "Project folder to check, e.g. erdos-148-316"
+        description: "Project folder to check, e.g. erdos-148/one-sixth"
         required: true
         type: string
 

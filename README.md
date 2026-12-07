@@ -1,14 +1,22 @@
 # Lean math results
 
-Mathematical results with machine-checked Lean proofs. Each folder is a standalone Lake project with its own
+Mathematical results with machine-checked Lean proofs. Each result folder is a standalone Lake project with its own
 pinned Lean and Mathlib versions (all currently Lean `v4.36.0`, Mathlib `v4.36.0`), a short trusted statement
 file, the proof, and a write-up. All Lean files use the module system.
 
+Results are grouped by problem: one folder per problem, one Lake project per result inside it.
+
+### [Erdős Problem #148](erdos-148): the number of k-term unit-fraction representations of 1
+
+All four are upper bounds of the form log F(k) ≤ c·2^k·log c₀ (or for the multiset count f(k) ≥ F(k)),
+against the published record c = 1/5 (Elsholtz–Planitzer 2021).
+
 | Folder | Result | Status |
 |---|---|---|
-| [`erdos-148-upper`](erdos-148-upper) | Erdős Problem #148: the constant 1/5 in the Elsholtz–Planitzer upper bound for the number of k-term unit-fraction representations of 1 is lowered (to 3/16 asymptotically) | Lean-verified; not refereed |
-| [`erdos-148-multi`](erdos-148-multi) | The same constant below 1/5 for repeated denominators allowed (Elsholtz–Planitzer's own count f_k(1,1)) | Lean-verified; not refereed |
-| [`erdos-148-316`](erdos-148-316) | Erdős Problem #148, repeated denominators allowed: the upper-bound constant below 3/16 (1/6 asymptotically), from a new four-term bound. Comparator-ready (`Challenge.lean`, `Solution.lean`, `comparator.json`, `formalization.yaml`) | Lean-verified; not refereed |
+| [`erdos-148/below-1-5`](erdos-148/below-1-5) | A constant below 1/5 for distinct denominators (3/16 asymptotically, by hand) | Lean-verified; not refereed |
+| [`erdos-148/below-1-5-multisets`](erdos-148/below-1-5-multisets) | The same for repeated denominators allowed (Elsholtz–Planitzer's own count f_k(1,1)) | Lean-verified; not refereed |
+| [`erdos-148/below-3-16`](erdos-148/below-3-16) | Repeated denominators allowed: a constant below 3/16 (explicitly 0.1826), from a new four-term bound. Comparator-ready | Lean-verified; not refereed; [PALOMAR-2026-12-06-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000016&version=1) |
+| [`erdos-148/one-sixth`](erdos-148/one-sixth) | Repeated denominators allowed: the constant 1/6, that is log f(k) ≤ (1/6 + o(1))·2^k·log c₀. Comparator-ready | Lean-verified; not refereed |
 
 To check a result, enter its folder and run:
 

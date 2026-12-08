@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Brocard's problem from Alpöge's abc inequality (conditional)"
+  description: >-
+    Brocard's problem asks for all n with n! + 1 a perfect square. The known solutions are
+    n = 4, 5, 7, and whether there are finitely many is open. Overholt (1993) showed that
+    finiteness follows from a weak form of the abc conjecture. This project proves in Lean that
+    Levent Alpöge's explicit abc inequality over ℚ implies that n! + 1 = m² has only finitely
+    many solutions (n, m). The inequality is copied verbatim from his statements-only Lean release
+    of 2026-12-07: for every n, coprime a, b > 0 with a + b = c satisfy
+    c ≤ K_n · rad(abc)^(1 + 1/(n+1)) with K_n = tower 3 (12n + 90). It is claimed there and its
+    proof is not public, so the result is conditional on it. The proof is Overholt's argument and
+    uses only the instance ε = 1/2, with an arbitrary constant. It contains no new mathematics.
+    The proof was found and formalized by an AI system, and no specialist has refereed it.
+  authors:
+    - "abc1203"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "abc1203"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D99", "11B65", "11D75"]
+
+sources:
+  - title: "The Diophantine equation n! + 1 = m²"
+    authors:
+      - "Marius Overholt"
+    type: paper
+    location: "Bull. London Math. Soc. 25 (1993), 104"
+    relationship: formalizes
+    note: >-
+      Overholt showed that a weak form of the abc conjecture (Szpiro) implies finitely many
+      solutions. This project formalizes the same argument, applied to (a, b, c) = (1, n!, m²) with
+      rad(n!) ≤ 4^n, under Alpöge's explicit hypothesis instead. The session did not read the paper
+      itself, because its PDF was unreadable. It worked from the outline in the problem statement and
+      the citation on Wikipedia.
+    author_endorsement: not-contacted
+  - title: "alpoge-abc-vojta-statements-only (Lean statements; proofs not released)"
+    authors:
+      - "Levent Alpöge"
+    id: "alpoge-abc-vojta-statements-only.tar.gz, file AbcInequalityRationals.lean"
+    type: other
+    location: "Statements-only Lean release, posted 2026-12-07 (41 files, every theorem sorry)"
+    relationship: other
+    note: >-
+      Source of the hypothesis. The definitions naturalRadical, NaturalInequalityAt, tower,
+      AbcInequality and Statement are copied verbatim into Challenge.lean and
+      Brocard/Statement.lean, with credit. The release claims `theorem statement : Statement`
+      with `sorry`. Its proof is not public and has not been checked by anyone involved here.
+      The files carry no licence header.
+    author_endorsement: not-contacted
+  - title: "Brocard's problem"
+    id: "https://en.wikipedia.org/wiki/Brocard%27s_problem"
+    type: web discussion
+    location: "https://en.wikipedia.org/wiki/Brocard%27s_problem"
+    relationship: background
+    note: >-
+      Statement of the problem, the known solutions n = 4, 5, 7, and the attribution of the
+      conditional result to Overholt.
+
+status:
+  scope: >-
+    Formalized: the two theorems in Challenge.lean. (1) Alpöge's AbcInequalityRationals.Statement
+    implies that {(n, m) ∈ ℕ × ℕ : n! + 1 = m²} is finite. (2) The same conclusion follows from
+    NaturalInequalityAt (1/2) K for any real K, that is, from the abc inequality with exponent
+    1 + 1/2 and any constant. Not formalized: Alpöge's hypothesis itself, which is assumed;
+    unconditional finiteness, which is open; the list of solutions (n = 4, 5, 7) and any explicit
+    bound on n; the case of a general A in n! + A = m².
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["claude-opus-5-5"]
+      framework: "custom root-session agent harness"
+      tool_setup: >-
+        A root agent (Claude Opus 5.5, effort xhigh) wrote the whole development itself and
+        delegated nothing to prover workers. It could import modules from a lemma library of earlier
+        verified sessions but imported none. Each Lean file was checked by the Lean compiler
+        (Lean v4.34.1). The runner's verifier accepted Solution.lean.
+      cost:
+        wall_time: "28 minutes of working time on 2026-12-08"
+        spend_usd: "1.10"
+        hardware: "local machine (Lean builds) and API"
+      prompting_notes: >-
+        The session got the problem statement (Statement.lean, with the hypothesis copied from
+        Alpöge's release and the target), a short description outlining Overholt's argument, a
+        literature survey made before the session, and Alpöge's AbcInequalityRationals.lean as
+        reading.
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        An agent moved the session's files into this Lake project and ported them from Lean v4.34.1
+        to v4.36.0. It added module-system headers and renamed the modules. It added the import
+        Mathlib.Data.Nat.Prime.Factorial, since Nat.Prime.dvd_factorial is no longer imported
+        transitively, and replaced the deprecated Set.mem_setOf_eq with Set.mem_ofPred_eq. It
+        wrote Challenge.lean, Solution.lean and this metadata, and rebuilt and rechecked the proof
+        (#print axioms, and a comparison of the copied definitions with Alpöge's original file).
+      cost:
+        wall_time: "under an hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "1.10 for the proof session, plus subscription use for packaging"
+  notes: >-
+    A human (abc1203) chose the problem, set the budget, approved each step and publication, and is
+    responsible for the submission. The session's own report itemizes $0.94 of the $1.10: $0.89
+    for the root agent and $0.05 for the literature survey. The remaining $0.16 is not itemized
+    in the session folder. No human has refereed the formalization.
+
+fidelity:
+  divergences: >-
+    The result is conditional. Brocard's problem asks whether n! + 1 = m² has finitely many
+    solutions. The theorem proves this only under Alpöge's AbcInequalityRationals.Statement,
+    which is claimed but not proved in public. If that statement were false, the main theorem
+    would be vacuous. The hypothesis definitions are copied character for character. The parts of
+    Alpöge's file around them are not reproduced: `import Mathlib`, the `section`s,
+    `open NumberField Height IsDedekindDomain Real Module`, `set_option maxSynthPendingDepth 3`
+    and the sorried `theorem statement`. The packaging agent elaborated the five definitions
+    in that original context and found their types and values identical, as Lean expressions, to
+    the ones here. The problem's Statement.lean packaged the claim as
+    `def Target : Prop`. Here its body is stated directly as the main theorem, and `Target` is not
+    defined. Solutions are pairs (n, m) of natural numbers. Since m ≥ 0 is determined by n, this
+    is the same as finiteness of the set of n. Only finiteness is proved: the solutions
+    n = 4, 5, 7 are not identified and no explicit bound on n is extracted. The second theorem is
+    an addition not in the problem statement. It makes explicit that the proof uses only the
+    instance ε = 1/2 (n = 1 in Alpöge's indexing) and never uses the value of the constant.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-5 (packaging agent: rebuild and statement check)"
+  notes: >-
+    The proof was rebuilt as this standalone project on Lean v4.36.0 and Mathlib v4.36.0, and
+    the axiom check (#print axioms) shows only propext, Classical.choice and Quot.sound for both
+    theorems. The
+    packaging agent checked that the exponent 1 / (n + 1) in AbcInequality elaborates as real
+    division, 1 / ((n : ℝ) + 1), and not as natural-number division. It also elaborated Alpöge's
+    original file (with import Mathlib and its opens and options) next to Brocard.Statement. The
+    five copied definitions have identical types and values. A fresh kernel replay
+    (lake env leanchecker --fresh Solution) was started but stopped at a 20-minute limit before
+    it finished, so it has not been run to completion. No human has refereed the formalization or
+    the statement.
+
+alignment:
+  namespace: "Brocard"
+  statements:
+    - source: "Alpöge's abc inequality implies that n! + 1 = m² has finitely many solutions (Overholt's argument)"
+      lean: "Brocard.finite_solutions_of_abcInequality"
+      module: "Challenge"
+      status: proved
+      note: "Conditional on AbcInequalityRationals.Statement, which is a hypothesis of the theorem. See fidelity."
+    - source: "The abc inequality with exponent 1 + 1/2 and any constant implies the same finiteness"
+      lean: "Brocard.finite_solutions_of_naturalInequalityAt_half"
+      module: "Challenge"
+      status: proved
+      note: "Stronger form of the main theorem. It records that only ε = 1/2 is used."
+
+acknowledgements: >-
+  Mathlib. Levent Alpöge, for the statement of the hypothesis. Lean's kernel.

@@ -18,6 +18,12 @@ against the published record c = 1/5 (Elsholtz–Planitzer 2021).
 | [`erdos-148/below-3-16`](erdos-148/below-3-16) | Repeated denominators allowed: a constant below 3/16 (explicitly 0.1826), from a new four-term bound. Comparator-ready | Lean-verified; not refereed; [PALOMAR-2026-12-06-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000016&version=1) |
 | [`erdos-148/one-sixth`](erdos-148/one-sixth) | Repeated denominators allowed: the constant 1/6, that is log f(k) ≤ (1/6 + o(1))·2^k·log c₀. Comparator-ready | Lean-verified; not refereed |
 
+### [Brocard's problem](cond-brocard): n! + 1 = m²
+
+| Folder | Result | Status |
+|---|---|---|
+| [`cond-brocard/solution`](cond-brocard/solution) | Conditional: Alpöge's explicit abc inequality (claimed, proof not public) implies finitely many solutions of n! + 1 = m² (Overholt's argument). Comparator-ready | Lean-verified, conditional; not refereed |
+
 To check a result, enter its folder and run:
 
 ```bash

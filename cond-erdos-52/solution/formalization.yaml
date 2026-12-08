@@ -24,6 +24,18 @@ classification:
   msc2020: ["11B13", "11B30"]
 
 sources:
+  - title: "Original proof: Erdős Problem 52 from Alpöge's ErdosSzemeredi.Statement (this formalization)"
+    authors:
+      - "abc1203"
+    type: original-proof
+    location: "cond-erdos-52/solution in github.com/abc1203/lean-math-results"
+    relationship: other
+    note: >-
+      The deduction of Formal Conjectures' erdos_52 from Alpöge's statement is this project's own: it
+      specializes the ManyTerms half of the hypothesis to h = 2, d = 1 and F = ℚ, and handles the cast
+      from ℤ and the constant. It was found and formalized by an AI system. It is a short corollary of
+      the hypothesis, and the result is conditional on that unproved hypothesis.
+    author_endorsement: not-contacted
   - title: "alpoge-abc-vojta-statements-only (ErdosSzemeredi.lean)"
     authors:
       - "Levent Alpöge"

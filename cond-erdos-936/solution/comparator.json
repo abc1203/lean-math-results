@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos936.abc_implies_all_four",
+    "Erdos936.two_pow_add_one_of_abc",
+    "Erdos936.two_pow_sub_one_of_abc",
+    "Erdos936.factorial_add_one_of_abc",
+    "Erdos936.factorial_sub_one_of_abc"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

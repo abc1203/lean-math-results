@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 936 from Alpöge's explicit abc inequality (conditional)"
+  description: >-
+    Erdős Problem 936 asks whether each of 2^n + 1, 2^n − 1, n! + 1 and n! − 1 is powerful
+    (every prime factor divides it at least twice) for only finitely many n. It is open. This
+    project proves in Lean that all four follow from an explicit abc inequality stated by Levent
+    Alpöge in a statements-only Lean release (2026-12-07): for every n, coprime a, b > 0 with
+    a + b = c satisfy c ≤ K_n rad(abc)^(1 + 1/(n+1)) with K_n = tower 3 (12n + 90). Alpöge claims
+    a proof of that inequality; it is not public. The result is therefore conditional, and becomes
+    unconditional if his claim holds. The argument is the standard derivation from abc (only n = 1,
+    i.e. ε = 1/2, is used), so the mathematics is not new; what is new is the Lean proof against
+    these exact definitions. The proof was found and formalized by an AI system, and no specialist
+    has refereed it.
+  authors:
+    - "abc1203"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "abc1203"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A51", "11D75"]
+
+sources:
+  - title: "AbcInequalityRationals.lean, in alpoge-abc-vojta-statements-only"
+    authors:
+      - "Levent Alpöge"
+    type: other
+    location: "Statements-only Lean release, posted 2026-12-07 (41 files; every theorem is sorry)"
+    relationship: other
+    note: >-
+      Source of the hypothesis. The definitions naturalRadical, NaturalInequalityAt, tower,
+      AbcInequality and Statement are copied verbatim into Challenge.lean, with credit (the
+      release has no licence header). Omitted: import Mathlib, set_option maxSynthPendingDepth 3,
+      the section wrappers, the line open NumberField Height IsDedekindDomain Real Module, and
+      theorem statement : Statement := sorry. The proof of the inequality is not public, and this
+      project does not check it.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #936"
+    id: "https://www.erdosproblems.com/936"
+    type: web discussion
+    location: "https://www.erdosproblems.com/936"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    relationship: background
+    note: "The problem. It is open unconditionally; the known results are conditional on abc."
+  - title: "Powerful numbers and the ABC-conjecture"
+    authors:
+      - "Cushing"
+      - "Pascoe"
+    id: "arXiv:1611.01192"
+    type: paper
+    location: "arXiv:1611.01192 (2016)"
+    relationship: background
+    note: >-
+      Shows that abc implies n! ± 1 is powerful for only finitely many n (as reported on a mirror
+      of erdosproblems.com/936; the paper itself was not read). The Lean proof uses the standard
+      argument and was not compared with theirs.
+    author_endorsement: not-contacted
+  - title: "CrowdMath (2020), cited as [Cr20] on erdosproblems.com/936"
+    type: other
+    location: "As reported on a mirror of erdosproblems.com/936; not read directly"
+    relationship: background
+    note: "Shows that abc implies 2^n ± 1 is powerful for only finitely many n."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/936.lean"
+    relationship: other
+    note: >-
+      Formal Conjectures states the four variants of Erdős Problem 936. The audited statement says
+      Powerful and EventuallyNotPowerful follow it; they were not compared against that file while
+      packaging this project.
+
+status:
+  scope: >-
+    Formalized: the five theorems in Challenge.lean. Erdos936.abc_implies_all_four proves Target,
+    i.e. that AbcInequalityRationals.Statement implies EventuallyNotPowerful for each of 2^n + 1,
+    2^n − 1, n! + 1 and n! − 1; the other four theorems state the variants one at a time, each
+    assuming Statement. Not formalized: Alpöge's inequality itself (it is a hypothesis), any
+    unconditional result, and any explicit threshold for n! ± 1. Erdős Problem 936 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["claude-opus-5-5:xhigh", "claude-sonnet-5-5"]
+      framework: "custom root-session agent harness"
+      tool_setup: >-
+        A literature survey (Claude Sonnet 5.5) ran first and found only abc-conditional results.
+        A root agent (Claude Opus 5.5, effort xhigh) then wrote the whole proof itself, with no
+        delegation to prover workers. Each Lean file was checked by the Lean compiler (Lean
+        v4.34.1). The runner accepted the solution only if it compiled with the standard axioms.
+        An autopilot check of the result (Claude Opus 5.5) followed.
+      cost:
+        wall_time: "27 minutes of working time on 2026-12-08 (about 50 minutes elapsed)"
+        spend_usd: "2.58"
+        hardware: "local machine (Lean builds) and API"
+      prompting_notes: >-
+        The session got the audited statement, a short problem description sketching the standard
+        abc argument (rad(abc) ≤ 2 c^(1/2) for powerful c in the 2^n ± 1 case, rad(n!) ≤ 4^n for
+        n! ± 1), the literature survey, and Alpöge's AbcInequalityRationals.lean as reading.
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        An agent moved the session's files into this Lake project, ported them from Lean v4.34.1
+        to v4.36.0 (module-system headers, one added import, Mathlib.Data.Nat.Prime.Factorial),
+        moved Powerful, EventuallyNotPowerful and Target into the namespace Erdos936, wrote
+        Challenge.lean, Solution.lean and this metadata, and rebuilt and rechecked the proof
+        (#print axioms). The proof itself is unchanged.
+      cost:
+        wall_time: "under an hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "2.58 for the proof session (literature survey 0.07, root session 2.40, autopilot check of the result 0.11), plus subscription use for packaging"
+  notes: >-
+    A human (abc1203) chose the problem, set the budget and is responsible for the submission.
+    The mathematics has not been refereed by a human expert.
+
+fidelity:
+  divergences: >-
+    The result is conditional: every theorem assumes AbcInequalityRationals.Statement, Alpöge's
+    explicit abc inequality, whose proof is not public. Erdős Problem 936 asks for the four claims
+    unconditionally, and this project does not settle it. "Powerful for only finitely many n" is
+    written as "eventually (along atTop on ℕ) not powerful", which is equivalent. By the
+    definition of Powerful, 0 and 1 count as powerful, and natural-number subtraction gives
+    2^0 − 1 = 0! − 1 = 1! − 1 = 0; this changes only finitely many n and so does not affect the
+    claims. The hypothesis omits parts of Alpöge's file that its definitions do not use (see the
+    Alpöge source note). Relative to the audited statement, Powerful, EventuallyNotPowerful and
+    Target are in the namespace Erdos936 instead of the root namespace, and the four variants are
+    also stated as separate theorems.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-5 (statement audit and independent rebuild)"
+    - "claude-sonnet-5-5 (statement audit)"
+  notes: >-
+    The statement (Target, with all its definitions) was audited by two AI judges, who both found
+    it faithful; their only remarks were that the result is conditional and that 0 and 1 count as
+    powerful, which affects only finitely many n. The proof was rebuilt as this standalone
+    project; #print axioms shows only propext, Classical.choice and Quot.sound for all five
+    theorems. No human expert has reviewed the mathematics.
+
+alignment:
+  namespace: "Erdos936"
+  statements:
+    - source: "Alpöge's abc inequality implies all four variants of Erdős Problem 936"
+      lean: "Erdos936.abc_implies_all_four"
+      module: "Challenge"
+      status: proved
+      note: "Proves Target, the audited statement. Conditional; see fidelity."
+    - source: "Under the hypothesis, 2^n + 1 is powerful for only finitely many n"
+      lean: "Erdos936.two_pow_add_one_of_abc"
+      module: "Challenge"
+      status: proved
+      note: "Conditional on AbcInequalityRationals.Statement."
+    - source: "Under the hypothesis, 2^n − 1 is powerful for only finitely many n"
+      lean: "Erdos936.two_pow_sub_one_of_abc"
+      module: "Challenge"
+      status: proved
+      note: "Conditional on AbcInequalityRationals.Statement. 2^0 − 1 = 0 is powerful by definition."
+    - source: "Under the hypothesis, n! + 1 is powerful for only finitely many n"
+      lean: "Erdos936.factorial_add_one_of_abc"
+      module: "Challenge"
+      status: proved
+      note: "Conditional on AbcInequalityRationals.Statement."
+    - source: "Under the hypothesis, n! − 1 is powerful for only finitely many n"
+      lean: "Erdos936.factorial_sub_one_of_abc"
+      module: "Challenge"
+      status: proved
+      note: "Conditional on AbcInequalityRationals.Statement. 0! − 1 = 1! − 1 = 0 is powerful by definition."
+
+acknowledgements: >-
+  Mathlib. Levent Alpöge for the statement of the hypothesis. The Formal Conjectures project for
+  the formulation of the problem. Lean's kernel.

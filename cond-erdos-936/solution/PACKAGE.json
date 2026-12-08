@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "theorems": [
+    "Erdos936.abc_implies_all_four",
+    "Erdos936.two_pow_add_one_of_abc",
+    "Erdos936.two_pow_sub_one_of_abc",
+    "Erdos936.factorial_add_one_of_abc",
+    "Erdos936.factorial_sub_one_of_abc"
+  ],
+  "summary": "Conditional result: Alpöge's explicit abc inequality (AbcInequalityRationals.Statement, copied verbatim from his statements-only release) implies that each of 2^n+1, 2^n-1, n!+1, n!-1 is powerful for only finitely many n. Ported root-1's Dev/Basic.lean to Erdos936/Basic.lean (Lean v4.34.1 -> v4.36.0, module system), with the definitions repeated in Erdos936/Statement.lean; Challenge.lean states Target (the audited statement) plus the four variants separately. lake build succeeds; #print axioms for all five theorems gives [propext, Classical.choice, Quot.sound]; check-lean-sources.py passes.",
+  "problems": "(1) Port changes: one import added (Mathlib.Data.Nat.Prime.Factorial, for Nat.Prime.dvd_factorial, no longer reached transitively in v4.36.0); proof namespace Dev renamed Erdos936.Dev; Powerful, EventuallyNotPowerful and Target moved from the root namespace into Erdos936 (cosmetic, noted in README and formalization.yaml). Proof text otherwise unchanged. (2) The hypothesis omits parts of Alpöge's file its definitions do not use (import Mathlib, set_option maxSynthPendingDepth 3, sections, an open line, the sorry'd theorem), as in the audited Statement.lean. (3) Spend $2.58 as instructed = literature survey $0.0684 + root session $2.4042 + autopilot novelty check $0.1141 (engine/costs.jsonl); REPORT.md and MILESTONES.md say $2.47 because they exclude the novelty check. (4) Powerful/EventuallyNotPowerful are said to follow Formal Conjectures ErdosProblems/936.lean; not compared against that file (not available locally). Cushing-Pascoe and CrowdMath are cited only as reported on an erdosproblems mirror; author first names omitted. (5) lake-manifest.json keeps the package name Erdos148Below316, as in the one-sixth template; lake did not rewrite it. (6) lake env leanchecker --fresh Solution (optional, not one of the required checks) was stopped by the tool's time limit after about 20 minutes without output or result, so kernel replay was not confirmed; it is not claimed in README or formalization.yaml. (7) The mathematics is the standard abc argument, not new; no human has reviewed it."
+}

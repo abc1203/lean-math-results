@@ -28,6 +28,11 @@ against the published record c = 1/5 (Elsholtz–Planitzer 2021).
 | Folder | Result | Status |
 |---|---|---|
 | [`cond-fermat-catalan/solution`](cond-fermat-catalan/solution) | Conditional on Alpöge's explicit abc inequality (claimed in a statements-only release, 2026-12-07; no public proof): only finitely many values (x^p, y^q, z^r). Comparator-ready | Lean-verified; not refereed |
+### [Erdős Problem #936](cond-erdos-936): are 2^n ± 1 and n! ± 1 powerful only finitely often?
+
+| Folder | Result | Status |
+|---|---|---|
+| [`cond-erdos-936/solution`](cond-erdos-936/solution) | Conditional: Alpöge's explicit abc inequality (stated in his statements-only Lean release, proof not public) implies that each of 2^n + 1, 2^n − 1, n! + 1, n! − 1 is powerful for only finitely many n. Comparator-ready | Lean-verified (conditional); not refereed |
 
 To check a result, enter its folder and run:
 

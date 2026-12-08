@@ -55,11 +55,12 @@ sources:
     id: "arXiv:1611.01192"
     type: paper
     location: "arXiv:1611.01192 (2016)"
-    relationship: background
+    relationship: independently-proves
     note: >-
       Shows that abc implies n! ± 1 is powerful for only finitely many n (as reported on a mirror
-      of erdosproblems.com/936; the paper itself was not read). The Lean proof uses the standard
-      argument and was not compared with theirs.
+      of erdosproblems.com/936; the paper itself was not read). This project proves that
+      implication, and the 2^n ± 1 cases, independently in Lean from Alpöge's explicit form of abc,
+      using the standard argument; it was not compared with theirs.
     author_endorsement: not-contacted
   - title: "CrowdMath (2020), cited as [Cr20] on erdosproblems.com/936"
     type: other

@@ -44,10 +44,12 @@ sources:
       - "Andrew Granville"
     type: paper
     location: "Bull. London Math. Soc. 27 (1995), 513–543"
-    relationship: background
+    relationship: independently-proves
     note: >-
-      Background on the generalized Fermat equation: finiteness for each fixed exponent triple with
-      1/p + 1/q + 1/r < 1, and the conjecture that the total number of solutions is finite.
+      Proves finiteness for each fixed exponent triple with 1/p + 1/q + 1/r < 1 (via Faltings), and
+      notes that finiteness across all triples, the Fermat–Catalan conjecture, can be deduced from
+      the abc conjecture. This project proves that deduction independently in Lean, from Alpöge's
+      explicit form of abc, by the standard argument.
     author_endorsement: not-contacted
   - title: "Fermat–Catalan conjecture"
     id: "https://en.wikipedia.org/wiki/Fermat–Catalan_conjecture"

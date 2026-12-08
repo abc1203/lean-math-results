@@ -1,0 +1,26 @@
+name = "CondErdos52"
+version = "0.1.0"
+defaultTargets = ["CondErdos52", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+# The proof development. Untrusted: Comparator checks Solution against Challenge.
+[[lean_lib]]
+name = "CondErdos52"
+globs = ["CondErdos52.+"]
+
+# The trusted statement a reader audits. Imports only Mathlib.
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+# The proved statement, assembled from CondErdos52.
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

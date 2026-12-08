@@ -33,6 +33,11 @@ against the published record c = 1/5 (Elsholtz–Planitzer 2021).
 | Folder | Result | Status |
 |---|---|---|
 | [`cond-erdos-936/solution`](cond-erdos-936/solution) | Conditional: Alpöge's explicit abc inequality (stated in his statements-only Lean release, proof not public) implies that each of 2^n + 1, 2^n − 1, n! + 1, n! − 1 is powerful for only finitely many n. Comparator-ready | Lean-verified (conditional); not refereed |
+### [Erdős Problem #52](cond-erdos-52): the sum-product conjecture (conditional)
+
+| Folder | Result | Status |
+|---|---|---|
+| [`cond-erdos-52/solution`](cond-erdos-52/solution) | Conditional, not a proof of the conjecture: Alpöge's claimed sum-product theorem (statement released 2026-12-07, proof not public) implies max(\|A+A\|, \|AA\|) ≫_ε \|A\|^(2−ε) for finite A ⊆ ℤ, as Formal Conjectures states it. Comparator-ready | Lean-verified (conditional); not refereed |
 
 To check a result, enter its folder and run:
 

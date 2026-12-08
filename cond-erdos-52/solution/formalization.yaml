@@ -1,0 +1,144 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 52 (sum-product), conditional on Alpöge's sum-product theorem"
+  description: >-
+    Erdős Problem 52, the Erdős–Szemerédi sum-product conjecture, is open: for every finite set A of
+    integers and every ε > 0, max(|A+A|, |AA|) ≫_ε |A|^(2−ε). This project proves in Lean that the
+    statement ErdosSzemeredi.Statement from Levent Alpöge's statements-only Lean release of 2026-12-07
+    (claimed there with proof sorry; proof not public), copied verbatim, implies Erdős Problem 52 in the
+    form stated by the Formal Conjectures project: for every ε ∈ (0, 1) there is C > 0 with
+    max(|A+A|, |AA|) ≥ C·|A|^(2−ε) for every finite A ⊆ ℤ. The result is conditional: it is not a proof
+    of Erdős Problem 52. The derivation is bookkeeping, since the hypothesis already contains a sum-product
+    bound over ℚ with explicit constants. The proof was found and formalized by an AI system, and no
+    specialist has refereed it.
+  authors:
+    - "abc1203"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "abc1203"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B13", "11B30"]
+
+sources:
+  - title: "alpoge-abc-vojta-statements-only (ErdosSzemeredi.lean)"
+    authors:
+      - "Levent Alpöge"
+    type: other
+    location: "Lean statements-only release, posted 2026-12-07 (alpoge-abc-vojta-statements-only.tar.gz, 41 files)"
+    relationship: other
+    note: >-
+      Source of the hypothesis. The definitions sums, prods, tower, SumProductWith, ManyFoldWith, ThreeSets,
+      ManyTerms and Statement are copied verbatim (apart from import Mathlib, replaced by specific Mathlib
+      imports, and the module-system header). In the release, Statement is asserted as
+      theorem statement : Statement := sorry: the result is claimed and its proof has not been released. The
+      files carry no licence header; only the statement definitions are copied, with credit.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #52"
+    id: "https://www.erdosproblems.com/52"
+    type: web discussion
+    location: "https://www.erdosproblems.com/52"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+      - name: "Endre Szemerédi"
+        role: "problem-proposer"
+    relationship: background
+    note: "The problem, open. The Lean conclusion is a formal version of it (see related_formalizations)."
+  - title: "On sums and products of integers"
+    authors:
+      - "Paul Erdős"
+      - "Endre Szemerédi"
+    type: paper
+    location: "Studies in Pure Mathematics, Birkhäuser (1983), 213–218"
+    relationship: background
+    note: "Origin of the sum-product conjecture."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/52.lean"
+    relationship: other
+    note: >-
+      Formal Conjectures states Erdős Problem 52 as erdos_52. According to the problem description given to
+      the session, the conclusion of the Lean theorem here is that statement verbatim. This was not compared
+      against the Formal Conjectures source during packaging.
+
+status:
+  scope: >-
+    Formalized: the implication from Alpöge's ErdosSzemeredi.Statement (a hypothesis of the theorem, not an
+    axiom) to the statement that for every ε ∈ (0, 1) there is C > 0 with max(|A+A|, |AA|) ≥ C·|A|^(2−ε)
+    for every finite A ⊆ ℤ. Only the ManyTerms half of the hypothesis is used, at h = 2, d = 1, F = ℚ.
+    Not formalized: any proof of the hypothesis (none is public), and Erdős Problem 52 itself
+    unconditionally. The consistency of the hypothesis was not checked.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["claude-opus-5-5"]
+      framework: "custom root-session agent harness"
+      tool_setup: >-
+        A root agent (Claude Opus 5.5, effort xhigh) wrote the helper lemmas (Dev/Sums.lean) and the proof
+        (Solution.lean) itself. It did not delegate to prover workers and imported nothing from the lemma
+        library of earlier verified sessions. Each Lean file was checked by the Lean compiler. The runner
+        accepted the solution only if it compiled with the standard axioms and replayed in the kernel.
+      cost:
+        wall_time: "26 minutes of working time on 2026-12-08"
+        spend_usd: "1.65"
+        hardware: "local machine (Lean builds) and API"
+      prompting_notes: >-
+        The session got the statement file, a short problem description (which suggested deriving the result
+        from ThreeSets; the session used ManyTerms instead), and Alpöge's ErdosSzemeredi.lean as reading.
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        An agent moved the session's files into this Lake project, added module-system headers, moved the
+        theorem solved into the namespace CondErdos52, wrote Challenge.lean, Solution.lean and this metadata,
+        and rebuilt and rechecked the proof (#print axioms). The proof needed no changes between Lean v4.34.1
+        and v4.36.0.
+      cost:
+        wall_time: "under an hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "1.65 for the proof session, plus subscription use for packaging"
+  notes: >-
+    A human (abc1203) chose the problem, set the budget, approved each step and publication, and is
+    responsible for the submission. No human has refereed the mathematics.
+
+fidelity:
+  divergences: >-
+    The theorem is conditional: Alpöge's ErdosSzemeredi.Statement, a claimed theorem with no public proof, is a
+    hypothesis. The conclusion is quantified over ε ∈ (0, 1) instead of every ε > 0, as in Formal Conjectures'
+    erdos_52; this loses nothing, since the bound for a smaller ε implies it for every larger ε (for ε = 2 the
+    Lean form would even fail for A = ∅, because the real power 0^0 is 1). "≫_ε" is written as "there is
+    C > 0 with max(|A+A|, |AA|) ≥ C·|A|^(2−ε) for every finite A ⊆ ℤ"; the sizes are cast to ℝ and |A|^(2−ε)
+    is a real power. The hypothesis is far stronger than what is used (it covers number fields of any degree,
+    h-fold sums and products, and a three-set version), and it already contains a sum-product bound over ℚ, so
+    the formalization checks that the statement implies Erdős Problem 52, not that the conjecture is true.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-5 (independent rebuild during packaging)"
+  notes: >-
+    The proof was rebuilt as this standalone project, and #print axioms shows only propext, Classical.choice
+    and Quot.sound. No human has refereed it. No separate AI statement audit is recorded for this session.
+
+alignment:
+  namespace: "CondErdos52"
+  statements:
+    - source: "Erdős Problem 52 (Formal Conjectures' erdos_52), assuming Alpöge's ErdosSzemeredi.Statement"
+      lean: "CondErdos52.erdos_52_of_alpoge"
+      module: "Challenge"
+      status: proved
+      note: "Conditional on ErdosSzemeredi.Statement, which is a hypothesis of the theorem. See fidelity."
+
+acknowledgements: >-
+  Mathlib. Levent Alpöge for the statement of the hypothesis. The Formal Conjectures project for the statement of
+  Erdős Problem 52. Lean's kernel.

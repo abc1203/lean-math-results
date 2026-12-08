@@ -1,0 +1,152 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Fermat–Catalan conjecture from Alpöge's explicit abc inequality (conditional)"
+  description: >-
+    The Fermat–Catalan conjecture says that x^p + y^q = z^r, with x, y, z positive coprime integers
+    and 1/p + 1/q + 1/r < 1, has only finitely many solutions, counting distinct values
+    (x^p, y^q, z^r). It is open, and it is a standard consequence of the abc conjecture. This project
+    proves in Lean that it follows from Levent Alpöge's explicit abc inequality over ℚ: for every n,
+    coprime a, b > 0 with a + b = c satisfy c ≤ K_n rad(abc)^(1 + 1/(n+1)) with
+    K_n = tower 3 (12n + 90). That inequality is copied verbatim from Alpöge's statements-only Lean
+    release of 2026-12-07, where it is claimed with its proof not public, so the result is
+    conditional. The argument is the standard one: 1/p + 1/q + 1/r ≤ 41/42, rad(x^p y^q z^r) ≤ xyz,
+    and the hypothesis at n = 41 bounds z^r by K_41^1764. The proof was found and formalized by an
+    AI system, and no specialist has refereed it.
+  authors:
+    - "abc1203"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "abc1203"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11D75"]
+
+sources:
+  - title: "alpoge-abc-vojta-statements-only (Lean statements; file AbcInequalityRationals.lean)"
+    authors:
+      - "Levent Alpöge"
+    type: other
+    location: "Statements-only Lean release posted 2026-12-07 (alpoge-abc-vojta-statements-only.tar.gz, 41 files); no public URL recorded"
+    relationship: other
+    note: >-
+      Source of the hypothesis. The definitions naturalRadical, NaturalInequalityAt, tower,
+      AbcInequality and Statement in the namespace AbcInequalityRationals are copied verbatim. In
+      the release every theorem is sorry, including theorem statement : Statement: the inequality
+      is claimed and its proof is not public. The files carry no licence header; only the
+      statement definitions are copied, with credit.
+    author_endorsement: not-contacted
+  - title: "On the equations z^m = F(x, y) and Ax^p + By^q = Cz^r"
+    authors:
+      - "Henri Darmon"
+      - "Andrew Granville"
+    type: paper
+    location: "Bull. London Math. Soc. 27 (1995), 513–543"
+    relationship: background
+    note: >-
+      Background on the generalized Fermat equation: finiteness for each fixed exponent triple with
+      1/p + 1/q + 1/r < 1, and the conjecture that the total number of solutions is finite.
+    author_endorsement: not-contacted
+  - title: "Fermat–Catalan conjecture"
+    id: "https://en.wikipedia.org/wiki/Fermat–Catalan_conjecture"
+    type: web discussion
+    location: "https://en.wikipedia.org/wiki/Fermat–Catalan_conjecture"
+    relationship: background
+    note: "Statement of the conjecture, the ten known solutions, and the standard derivation from abc."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the one theorem in Challenge.lean, FermatCatalan.finite_of_abcInequality, which says
+    that Alpöge's inequality (AbcInequalityRationals.Statement) implies that the set of triples
+    (x^p, y^q, z^r) in ℕ × ℕ × ℕ, with x, y, z, p, q, r positive, x and y coprime,
+    1/p + 1/q + 1/r < 1 in ℚ and x^p + y^q = z^r, is finite. The development also proves, but
+    Challenge.lean does not state, the explicit box bound x^p, y^q, z^r ≤ K_41^1764. Not formalized:
+    Alpöge's inequality itself, which is the hypothesis and has no public proof; the unconditional
+    Fermat–Catalan conjecture; that the set is nonempty or which solutions are known.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["claude-opus-5-5:xhigh", "claude-sonnet-5-5"]
+      framework: "custom root-session agent harness"
+      tool_setup: >-
+        A root agent (Claude Opus 5.5, effort xhigh) planned the proof and wrote all Lean modules
+        and the assembly itself. It delegated nothing to prover workers and imported nothing from
+        the lemma library of earlier sessions. Each Lean file was checked by the Lean compiler, and
+        the runner accepted the solution only if it compiled with the standard axioms. Before the
+        session, Claude Sonnet 5.5 wrote a literature survey by web search; after it, Claude Opus 5.5
+        ran a novelty check of the result.
+      cost:
+        wall_time: "38 minutes of working time on 2026-12-08"
+        spend_usd: "1.45"
+        hardware: "local machine (Lean builds) and API"
+      prompting_notes: >-
+        The session got the audited statement, a short problem description that sketches the
+        argument on paper (the 41/42 bound, rad(x^p y^q z^r) ≤ xyz ≤ (z^r)^(1/p+1/q+1/r), and a
+        choice of ε), the literature survey, and Alpöge's AbcInequalityRationals.lean as reading.
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        An agent moved the session's files into this Lake project, renamed the Dev.X modules to
+        FermatCatalan.X, moved the session's Solution.lean to FermatCatalan/Main.lean and its Target
+        into the namespace FermatCatalan, added module-system headers, wrote Challenge.lean,
+        Solution.lean and this metadata, and rebuilt and rechecked the proof (#print axioms). No
+        proof needed changes for Lean v4.36.0.
+      cost:
+        wall_time: "under an hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "1.45 for the session pipeline (root session 1.19, literature survey 0.03, novelty check 0.23), plus subscription use for packaging"
+  notes: >-
+    A human (abc1203) chose the problem, set the budget, approved each step and publication, and is
+    responsible for the submission. The mathematics has not been refereed by a human expert.
+
+fidelity:
+  divergences: >-
+    Conditional: the theorem assumes Alpöge's explicit abc inequality, which is claimed but has no
+    public proof. If that inequality is false, the theorem is vacuous, and the Fermat–Catalan
+    conjecture is not proved unconditionally. The hypothesis definitions are copied verbatim, but the
+    surrounding open lines, section wrappers and set_option maxSynthPendingDepth 3 of Alpöge's file
+    are dropped, and import Mathlib is narrowed to four Mathlib modules. A scratch check during
+    packaging elaborated Alpöge's original file under import Mathlib and proved each of its
+    definitions equal to the Challenge's (rfl, and funext with induction for tower, whose two
+    copies are distinct recursive constants). Only x and y are assumed
+    coprime, not x, y, z. Given x^p + y^q = z^r this is equivalent to pairwise coprimality and to
+    gcd(x, y, z) = 1, so the set is the same. Solutions are counted as distinct ordered triples of
+    values (x^p, y^q, z^r) in ℕ × ℕ × ℕ, as in the problem, so 1^p for different p counts once, and
+    (1, 8, 9) and (8, 1, 9) are different elements. The variables are natural numbers, and
+    x, y, z, p, q, r are required to be positive. 1/p + 1/q + 1/r < 1 is evaluated in ℚ.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-5 (statement audit and independent rebuild)"
+    - "claude-sonnet-5-5 (statement audit)"
+  notes: >-
+    The Lean statement was audited by two AI judges, who found it faithful. Both noted only that the
+    hypothesis is unproven, which is intended, and that x, y coprime is equivalent to pairwise
+    coprimality. The proof was rebuilt as this standalone project, and #print axioms shows only
+    propext, Classical.choice and Quot.sound. No human has refereed it, and no human expert has
+    reviewed the mathematics.
+
+alignment:
+  namespace: "FermatCatalan"
+  statements:
+    - source: "Alpöge's abc inequality over ℚ implies the Fermat–Catalan conjecture (finitely many values (x^p, y^q, z^r))"
+      lean: "FermatCatalan.finite_of_abcInequality"
+      module: "Challenge"
+      status: proved
+      note: "Conditional on AbcInequalityRationals.Statement. See fidelity."
+
+acknowledgements: >-
+  Levent Alpöge for the statements-only release from which the hypothesis is copied. Mathlib. Lean's
+  kernel.

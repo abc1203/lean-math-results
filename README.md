@@ -23,6 +23,11 @@ against the published record c = 1/5 (Elsholtz–Planitzer 2021).
 | Folder | Result | Status |
 |---|---|---|
 | [`cond-brocard/solution`](cond-brocard/solution) | Conditional: Alpöge's explicit abc inequality (claimed, proof not public) implies finitely many solutions of n! + 1 = m² (Overholt's argument). Comparator-ready | Lean-verified, conditional; not refereed |
+### [The Fermat–Catalan conjecture](cond-fermat-catalan) (conditional): finitely many x^p + y^q = z^r with 1/p + 1/q + 1/r < 1
+
+| Folder | Result | Status |
+|---|---|---|
+| [`cond-fermat-catalan/solution`](cond-fermat-catalan/solution) | Conditional on Alpöge's explicit abc inequality (claimed in a statements-only release, 2026-12-07; no public proof): only finitely many values (x^p, y^q, z^r). Comparator-ready | Lean-verified; not refereed |
 
 To check a result, enter its folder and run:
 

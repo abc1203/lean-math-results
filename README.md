@@ -42,6 +42,12 @@ against the published record c = 1/5 (Elsholtz–Planitzer 2021).
 |---|---|---|
 | [`cond-erdos-52/solution`](cond-erdos-52/solution) | Conditional, not a proof of the conjecture: Alpöge's claimed sum-product theorem (statement released 2026-12-07, proof not public) implies max(\|A+A\|, \|AA\|) ≫_ε \|A\|^(2−ε) for finite A ⊆ ℤ, as Formal Conjectures states it. Comparator-ready | Lean-verified (conditional); not refereed |
 
+### [Jacobsthal's function](jacobsthal): covering intervals by one residue class per prime
+
+| Folder | Result | Status |
+|---|---|---|
+| [`jacobsthal/hybrid-random-small-primes`](jacobsthal/hybrid-random-small-primes) | Hybrid game, θ > 1/e: random classes for the primes ≤ z^θ, adversarial classes for the primes in (z^θ, z]. For almost every choice of the small classes the adversary cannot cover [1, z^(1+δ)]. The fully adversarial problem (Erdős Problem 687) is untouched. Comparator-ready | Lean-verified; not refereed |
+
 To check a result, enter its folder and run:
 
 ```bash

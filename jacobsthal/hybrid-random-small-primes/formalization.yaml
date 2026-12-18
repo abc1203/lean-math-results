@@ -1,0 +1,176 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hybrid Jacobsthal covering: random small-prime classes, adversarial large-prime classes (θ > 1/e)"
+  description: >-
+    A covering game related to Jacobsthal's function. Fix 1/e < θ < 1 and put w = z^θ. Every prime
+    p ≤ w gets a uniformly random residue class, independently. After seeing these classes, an
+    adversary chooses a class for every prime in (w, z] and tries to cover every integer in [1, Y]
+    by the chosen classes of the primes ≤ z. This project proves in Lean that for every δ, ε > 0 and
+    all large z, at most a proportion ε of the small-prime class systems let the adversary cover
+    [1, z^(1+δ)]. So for almost every choice of the small classes the covered stretch has length
+    z^(1+o(1)). The reason is that the large primes have Σ 1/p = log(1/θ) + o(1) < 1 (Mertens), so one
+    Bonferroni step leaves survivors once the survivor counts of all long windows are concentrated.
+    If the adversary chooses every class, the longest coverable interval is j(P(z)) − 1, where j is
+    Jacobsthal's function and P(z) the primorial (Erdős Problem 687). The best proven upper bounds
+    there are of order z² up to logarithms. That fully adversarial problem is untouched here. The
+    informal proof (lemma L64 (a) of an AI system's Jacobsthal research program) and the Lean proof
+    were both produced by AI, and no human has refereed either.
+  authors:
+    - "abc1203"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "abc1203"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N35", "11N05", "11B25"]
+
+sources:
+  - title: "Paper proof of the hybrid Jacobsthal theorem (lemmas L60, L61, L62, L64 (a) of the Jacobsthal research program)"
+    authors:
+      - "abc1203"
+    type: other
+    location: "PAPER_PROOF.md in this folder (the write-up given to the proof session)"
+    relationship: formalizes
+    note: >-
+      Written by the same AI system and marked valid by an AI audit. Not refereed. Steps: exact
+      factorisation of survivor expectations over uniform classes (L60); martingale concentration of
+      the survivor count of one window, with the small primes ≤ y handled by a sieve bound valid for
+      any classes (L61); a union bound over all long windows (L62); one Bonferroni step using
+      Σ_{w<p≤z} 1/p = log(1/θ) + o(1) < 1 (L64 (a)). The Lean proof follows this plan, using Brun's
+      pure sieve instead of the general fundamental lemma.
+    author_endorsement: participated
+  - title: "On the problem of Jacobsthal"
+    authors:
+      - "Henryk Iwaniec"
+    type: paper
+    location: "Demonstratio Math. 11 (1978)"
+    relationship: background
+    note: "Upper bound of order z² log² z for Jacobsthal's function of the primorial, the fully adversarial problem."
+    author_endorsement: not-contacted
+  - title: "Long gaps between primes"
+    authors:
+      - "Kevin Ford"
+      - "Ben Green"
+      - "Sergei Konyagin"
+      - "James Maynard"
+      - "Terence Tao"
+    type: paper
+    location: "J. Amer. Math. Soc. 31 (2018)"
+    relationship: background
+    note: "Lower bound for Jacobsthal's function of the primorial (the fully adversarial problem)."
+    author_endorsement: not-contacted
+  - title: "Large prime gaps and probabilistic models"
+    authors:
+      - "William Banks"
+      - "Kevin Ford"
+      - "Terence Tao"
+    id: "arXiv:1908.08613"
+    type: paper
+    location: "Invent. Math. 233 (2023)"
+    relationship: other
+    note: >-
+      The random sieve model, in which the classes of all primes are random. The present result is a
+      hybrid: random classes below z^θ, adversarial classes above.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #687"
+    id: "https://www.erdosproblems.com/687"
+    type: web discussion
+    location: "https://www.erdosproblems.com/687"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    relationship: background
+    note: "Asks for the size of Jacobsthal's function of the primorial. This project does not address it."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized: the main theorem in Challenge.lean (HybridJacobsthal.completable_proportion_small),
+    for every θ in (1/e, 1) and every δ, ε > 0. The whole argument is formalized, including the
+    martingale exponential-moment bound, Brun's pure sieve, the union bound and the Bonferroni step.
+    Mertens' theorems are taken from Lean Pool (IwaniecLinearSieve.PrimeSums), which proves them in
+    Lean. Not formalized: an explicit z₀ or rate (the proof gives a failure proportion of order 1/z,
+    but only the qualitative statement is in Lean); the finer z·(log z)^C covering bound mentioned
+    in the informal write-up; part (b) of L64 (small θ); anything about the fully adversarial
+    problem (Jacobsthal's function, Erdős Problem 687), which is untouched.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["claude-opus-5-5"]
+      framework: "custom root-session agent harness"
+      tool_setup: >-
+        A root agent (Claude Opus 5.5, effort high) split the paper proof into fourteen Lean claims and
+        delegated them to prover workers. When the worker for the Mertens inputs (R0009) returned
+        nothing, the root proved them itself from Lean Pool. Each Lean file was checked by the Lean
+        compiler. The runner accepted the solution only if it compiled with the standard axioms.
+      cost:
+        wall_time: "33 working minutes (0.55 working hours) in one shift"
+        spend_usd: "12.94"
+        hardware: "local machine (Lean builds) and API"
+      prompting_notes: >-
+        The session got the audited statement, a problem description saying that this is a
+        formalization task and describing the shape of the proof (L60, L61, L62, L64 (a)), the
+        paper proof as reading, and pointers to Mathlib and Lean Pool (concentration inequalities,
+        sieve and Mertens results).
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        An agent moved the session's files into this Lake project, renamed the modules, added
+        module-system headers, put the statement's definitions in the HybridJacobsthal namespace,
+        wrote Challenge.lean, Solution.lean and this metadata, and rebuilt and rechecked the proof
+        (#print axioms).
+      cost:
+        wall_time: "under an hour"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "12.94 for the proof session, plus subscription use for packaging"
+  notes: >-
+    A human (abc1203) chose the problem, set the budget, approved each step and publication, and is
+    responsible for the submission. The mathematics has not been refereed by a human expert.
+
+fidelity:
+  divergences: >-
+    "Proportion of class systems" is the counting measure on the finite set systems w of all class
+    systems (one residue a p < p for each prime p ≤ w), which is the uniform independent choice; no
+    probability spaces appear. "For all large z" is ∃ z₀, ∀ z ≥ z₀. The covered interval is the
+    integers n with 1 ≤ n ≤ z^(1+δ) (real comparison). A small prime p covers n when n % p = a p;
+    a large prime p in (w, z] covers n when n % p = c p % p for the adversary's function c : ℕ → ℕ.
+    The informal statement's "for all large z, proportion → 0" is stated as "for every ε > 0 the
+    proportion is ≤ ε for z ≥ z₀(θ, δ, ε)". The theorem is stated for θ in (1/e, 1) only; the
+    informal L64 (a) is stated with log(1/θ) ≤ 1 − 4ε, which is the same range. The informal L64 (a)
+    also gives a quantitative lower bound on the number of survivors and an explicit failure
+    probability; Lean proves only that at least one n ≤ z^(1+δ) is uncovered.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-5 (statement audit and independent rebuild)"
+    - "claude-sonnet-5-5 (statement audit)"
+  notes: >-
+    Two AI judges (Claude Opus 5.5 and Claude Sonnet 5.5) audited Statement.lean and found it
+    faithful. The proof was rebuilt as this standalone project; #print axioms shows only propext,
+    Classical.choice and Quot.sound. No human has refereed the informal proof or reviewed the Lean
+    statement.
+
+alignment:
+  namespace: "HybridJacobsthal"
+  statements:
+    - source: "L64 (a) for θ > 1/e: for almost every small-prime class system the adversary cannot cover [1, z^(1+δ)]"
+      lean: "HybridJacobsthal.completable_proportion_small"
+      module: "Challenge"
+      status: proved
+      note: "Proportion is the counting measure on systems w. See fidelity."
+
+acknowledgements: >-
+  Mathlib. Lean Pool (Apache-2.0, github.com/LeanPool/lean-pool), whose IwaniecLinearSieve library
+  supplies Mertens' theorems with the de la Vallée Poussin error term. Lean's kernel.

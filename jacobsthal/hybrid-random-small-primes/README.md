@@ -26,9 +26,13 @@ controls every class, the proven upper bounds on the covering length are about z
 **Theorem (Lean).** For every θ in (1/e, 1) and every δ, ε > 0, for all large z, at most a proportion ε of the
 small-prime class systems (a_p)_{p ≤ z^θ} let the adversary cover all of [1, z^(1+δ)].
 
-So for almost every choice of the small classes, the longest interval the adversary can cover has length
-z^(1+o(1)): randomness below z^θ is enough to bring the covering length down to the trivial order z, whatever
+So for each fixed δ > 0, with probability tending to one, the longest prefix [1, Y] (starting at 1) that the
+adversary can cover is shorter than z^(1+δ): randomness below z^θ is enough to bring the covering length down to the trivial order z, whatever
 the adversary does with the primes in (z^θ, z].
+
+The starting point 1 is essential. If the interval could start anywhere, a translation chosen by the Chinese
+remainder theorem would turn the random small-prime classes into any classes at all, so the maximum over all
+starting points equals the fully adversarial maximum for every small-prime assignment.
 
 **Why θ > 1/e.** The primes in (z^θ, z] have Σ 1/p = log(1/θ) + o(1) (Mertens). Each of them removes only about
 a 1/p share of the integers that survive the small primes, so together they remove about a log(1/θ) share. If
@@ -69,12 +73,12 @@ the primes, using finite sums over class systems instead of Mathlib's probabilit
 These are informal results from the same AI research program. None is formalized, none has been refereed, and
 each carries its status. They are here to place the theorem, not as claims of this submission.
 
-- **Small θ (argued, given an earlier lemma of the program).** For θ at most a small absolute θ₀, no interval of
-  length z^(2−δ) is covered, for almost every small-prime system. This uses the program's deterministic covering
+- **Small θ (argued, given an earlier lemma of the program).** For θ at most a small absolute θ₀, the prefix [1, z^(2−δ)]
+  is not covered, for almost every small-prime system. This uses the program's deterministic covering
   tree in place of the single Bonferroni step.
 - **The range θ ≤ 1/e (method proved, values tested).** The same input, that every long window is good, can be
-  fed into a Buchstab-type iteration with exact data at z^θ. This gives an explicit exponent function β(θ): no
-  interval of length z^(β(θ)+o(1)) is covered.
+  fed into a Buchstab-type iteration with exact data at z^θ. This gives an explicit exponent function β(θ): the
+  prefix [1, z^(β(θ)+o(1))] is not covered.
   - **Proved:** β(θ) = 1 for θ > 1/e, and the method's β is strictly above 1 just below 1/e (it tends to 3/e
     ≈ 1.10 as θ increases to 1/e).
   - **Tested numerically, not proved:** β(θ) ≈ 2 − 2.1θ for 0.125 ≤ θ ≤ 0.36 (for example 1.41 at θ = 0.30).
@@ -128,7 +132,13 @@ The main theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 A human (abc1203) chose the problem, approved each step and is responsible for this repository.
 
-- The informal proof (L60–L62, L64 (a)) comes from the same AI system's Jacobsthal research program. An AI audit
+- The informal proof (L60–L62, L64 (a)) was written by the AI system (Claude, Anthropic) in its Jacobsthal research
+  program; abc1203 chose the problem, supervised the work and takes responsibility, but did not write the proof.
+  Its sieve bound for the primes ≤ y in L61 is Lemma 2.3, (2.6), of OpenAI's preprint "A quadratic bound for
+  Jacobsthal's function" (September 25, 2026; [openai/math, preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026)),
+  cited in `PAPER_PROOF.md` as `OPENAI_PAPER.txt`; its Theorem 1.2 (all classes arbitrary, of order z²/log² z) is
+  quoted there only for comparison. The Lean proof does not use the preprint: it proves that step with Brun's pure
+  sieve. An AI audit
   marked it valid. No human has refereed it.
 - The statement `Statement.lean` was audited by two AI judges (Claude Opus 5.5 and Claude Sonnet 5.5), who found it
   faithful to the informal theorem.
@@ -154,6 +164,10 @@ No human expert has reviewed the mathematics.
   The proof gives a failure proportion of order 1/z, but only this weaker statement is in Lean.
 - The adversary must cover `[1, z^(1+δ)]` for a fixed δ > 0. The finer z·(log z)^C bound mentioned in the informal
   write-up is not formalized.
+- The informal L64 (a) is stronger than the Lean theorem: its failure bound holds after the classes of the primes
+  up to an auxiliary cutoff y = w^κ are fixed arbitrarily, with only the classes in (y, w] random. Lean proves the
+  unconditional form, averaged over all small-prime class systems.
+- Only prefixes starting at 1 are covered by the theorem (see "Result" for why other starting points are different).
 - Covering uses residues: `n % p = a p` for small primes (with `a p < p`) and `n % p = c p % p` for large ones.
 
 ## Licence

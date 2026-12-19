@@ -9,8 +9,10 @@ project:
     adversary chooses a class for every prime in (w, z] and tries to cover every integer in [1, Y]
     by the chosen classes of the primes ≤ z. This project proves in Lean that for every δ, ε > 0 and
     all large z, at most a proportion ε of the small-prime class systems let the adversary cover
-    [1, z^(1+δ)]. So for almost every choice of the small classes the covered stretch has length
-    z^(1+o(1)). The reason is that the large primes have Σ 1/p = log(1/θ) + o(1) < 1 (Mertens), so one
+    [1, z^(1+δ)]. So for almost every choice of the small classes, the longest prefix [1, Y] (starting
+    at 1) that the adversary can cover has Y ≤ z^(1+o(1)). The starting point matters: if the interval
+    could start anywhere, a translation chosen by the Chinese remainder theorem would turn any small-prime
+    classes into any others, and the maximum would be the fully adversarial one. The reason is that the large primes have Σ 1/p = log(1/θ) + o(1) < 1 (Mertens), so one
     Bonferroni step leaves survivors once the survivor counts of all long windows are concentrated.
     If the adversary chooses every class, the longest coverable interval is j(P(z)) − 1, where j is
     Jacobsthal's function and P(z) the primorial (Erdős Problem 687). The best proven upper bounds
@@ -30,18 +32,34 @@ classification:
 sources:
   - title: "Paper proof of the hybrid Jacobsthal theorem (lemmas L60, L61, L62, L64 (a) of the Jacobsthal research program)"
     authors:
-      - "abc1203"
+      - "Claude (Anthropic), an AI system"
     type: other
     location: "PAPER_PROOF.md in this folder (the write-up given to the proof session)"
     relationship: formalizes
     note: >-
-      Written by the same AI system and marked valid by an AI audit. Not refereed. Steps: exact
+      Written by an AI system (Claude, Anthropic) in a research program that abc1203 chose, supervised
+      and is responsible for; abc1203 did not write the proof, so the bibliographic author is the AI
+      system. Marked valid by an AI audit. Not refereed. Its sieve bound for the small primes ≤ y in
+      L61 is taken from Lemma 2.3, (2.6), of "A quadratic bound for Jacobsthal's function" (next entry),
+      which PAPER_PROOF.md cites as OPENAI_PAPER.txt. Steps: exact
       factorisation of survivor expectations over uniform classes (L60); martingale concentration of
       the survivor count of one window, with the small primes ≤ y handled by a sieve bound valid for
       any classes (L61); a union bound over all long windows (L62); one Bonferroni step using
       Σ_{w<p≤z} 1/p = log(1/θ) + o(1) < 1 (L64 (a)). The Lean proof follows this plan, using Brun's
       pure sieve instead of the general fundamental lemma.
     author_endorsement: participated
+  - title: "A quadratic bound for Jacobsthal's function"
+    authors:
+      - "OpenAI"
+    type: preprint
+    location: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026 (preprint dated September 25, 2026; cited in PAPER_PROOF.md as OPENAI_PAPER.txt)"
+    relationship: other
+    note: >-
+      Used in two places of the informal account only. (1) Lemma 2.3, (2.6): a sieve bound for the survivor
+      count of a long window under the primes ≤ y with ANY classes, used in L61 for the small primes ≤ y.
+      The Lean proof does not use it; it proves this step with Brun's pure sieve. (2) Theorem 1.2: the
+      fully adversarial bound of order z²/log² z, quoted only in the literature comparison.
+    author_endorsement: not-contacted
   - title: "On the problem of Jacobsthal"
     authors:
       - "Henryk Iwaniec"
@@ -149,7 +167,13 @@ fidelity:
     proportion is ≤ ε for z ≥ z₀(θ, δ, ε)". The theorem is stated for θ in (1/e, 1) only; the
     informal L64 (a) is stated with log(1/θ) ≤ 1 − 4ε, which is the same range. The informal L64 (a)
     also gives a quantitative lower bound on the number of survivors and an explicit failure
-    probability; Lean proves only that at least one n ≤ z^(1+δ) is uncovered.
+    probability; Lean proves only that at least one n ≤ z^(1+δ) is uncovered. The informal L64 (a) is
+    also conditional: its failure bound holds after the classes of the primes up to an auxiliary cutoff
+    y = w^κ (κ small) are fixed ARBITRARILY, with only the classes in (y, w] random (L62). The Lean
+    theorem is the weaker unconditional form: it bounds the failure proportion averaged over all
+    small-prime class systems, with every class up to w uniform. The covered set is the prefix [1, z^(1+δ)]
+    starting at 1; the result says nothing about intervals with other starting points (by the Chinese
+    remainder theorem their maximum is the fully adversarial one).
 
 review:
   status: "agent-reviewed"

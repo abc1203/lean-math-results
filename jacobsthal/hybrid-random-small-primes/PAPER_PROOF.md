@@ -1,5 +1,7 @@
 # Paper proof of the hybrid Jacobsthal theorem (L64 (a)), extracted from the Jacobsthal program (CMI_AVG.md, audited VALID)
 
+> Source note (added for publication): `OPENAI_PAPER.txt` below is OpenAI's preprint "A quadratic bound for Jacobsthal's function" (September 25, 2026), https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/preprints/A-quadratic-bound-for-Jacobsthals-function-September-25-2026. It is used for Lemma 2.3, (2.6) in L61 and quoted (Theorem 1.2) in the comparison. The Lean proof does not use it.
+
 Target (Statement.lean) is L64 (a) with Y = z^(1+delta) (take a = delta/theta, so Y/z = w^a >= 2 w^a/2), the proportion bound weakened to any eps, and the eps of L64 renamed: pick eps_64 with log(1/theta) <= 1 - 4 eps_64.
 
 ## 0. Setting and notation
